@@ -117,7 +117,7 @@ function svg2ttf (svgString, options) {
   var missingGlyph
 
   // add missing glyph to SFNT font
-  // also, check missing glyph existance and single instance
+  // also, check missing glyph existence and single instance
   if (svgFont.missingGlyph) {
     missingGlyph = new sfnt.Glyph()
     missingGlyph.d = svgFont.missingGlyph.d
