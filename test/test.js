@@ -49,6 +49,16 @@ describe('svg2ttf', function () {
 
 
   describe('glyphs', function () {
+    it('keeps a space glyph with an advance width but no outline', function () {
+      const svg = fixture.replace('</font>', '<glyph unicode="&#x0020;" horiz-adv-x="250" /></font>')
+      const parsed = opentype.parse(svg2ttf(svg).buffer.buffer)
+      const space = parsed.charToGlyph(' ')
+
+      assert.notStrictEqual(space.index, 0)
+      assert.strictEqual(space.advanceWidth, 250)
+      assert.strictEqual(space.path.commands.length, 0)
+    })
+
     it('should return 3 glyphs', function () {
       let parsed = opentype.parse(svg2ttf(fixture).buffer.buffer)
 
